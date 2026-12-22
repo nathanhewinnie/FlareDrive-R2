@@ -21,6 +21,9 @@ function getAllowListForRequest(context) {
     if (account && context.env[account]) {
       return parseAllowList(context.env[account]);
     }
+    if (account && context.env["ADMIN_AUTH"] && account === context.env["ADMIN_AUTH"]) {
+      return ["*"];
+    }
   }
   if (context.env["GUEST"]) {
     return parseAllowList(context.env["GUEST"]);
